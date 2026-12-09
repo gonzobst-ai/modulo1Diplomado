@@ -95,6 +95,10 @@
     grid-column: 1;
   }
 
+  .saving-list {
+    grid-template-columns: 1fr;
+  }
+
   .form-grid label,
   .form-grid label:first-child,
   .form-grid label:nth-child(2),

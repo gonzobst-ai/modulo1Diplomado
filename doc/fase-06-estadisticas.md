@@ -2,7 +2,7 @@
 
 ## Estado
 
-- **Estado de la fase:** Implementada y probada.
+- **Estado de la fase:** Aprobada por el equipo.
 - **Objetivo:** Generar graficos y reportes estadisticos con Chart.js.
 
 ## Transcripcion de comandos
@@ -45,5 +45,5 @@ node --check js/app.js
 
 ## Estado final
 
-- **Clasificacion:** Implementada y probada.
+- **Clasificacion:** Aprobada por el equipo.
 - **Pendiente:** Aprobacion del equipo para continuar con la fase 7.
