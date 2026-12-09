@@ -40,6 +40,10 @@
           <span aria-hidden="true">05</span>
           <span>Metas</span>
         </a>
+        <a class="nav-item" href="#configuracion" data-view="configuracion">
+          <span aria-hidden="true">06</span>
+          <span>Configuracion</span>
+        </a>
       </nav>
     </aside>
 
@@ -243,6 +247,43 @@
             <button id="open-saving-form" class="primary-button" type="button">Nueva meta</button>
           </div>
           <div id="saving-list" class="saving-list" aria-live="polite"></div>
+        </section>
+
+        <section id="configuracion" class="panel settings-panel" aria-labelledby="settings-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Preferencias y respaldo</p>
+              <h2 id="settings-title">Configuracion</h2>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <article class="settings-card">
+              <h3>Tema visual</h3>
+              <p>El tema seleccionado se conserva en este navegador.</p>
+              <label class="settings-field">
+                <span>Tema</span>
+                <select id="settings-theme-select">
+                  <option value="default">Jade</option>
+                  <option value="sunset">Atardecer</option>
+                  <option value="night">Noche</option>
+                </select>
+              </label>
+            </article>
+            <article class="settings-card">
+              <h3>Exportar datos</h3>
+              <p>Descarga movimientos, presupuestos, metas y preferencias en JSON.</p>
+              <button id="export-data" class="primary-button" type="button">Exportar respaldo</button>
+            </article>
+            <article class="settings-card">
+              <h3>Importar datos</h3>
+              <p>Valida y reemplaza los datos actuales con un respaldo JSON.</p>
+              <label class="settings-field">
+                <span>Archivo JSON</span>
+                <input id="import-data" type="file" accept="application/json,.json">
+              </label>
+              <p id="backup-status" class="backup-status" role="status"></p>
+            </article>
+          </div>
         </section>
       </main>
     </div>

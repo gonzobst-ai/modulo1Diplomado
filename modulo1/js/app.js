@@ -1,4 +1,4 @@
-import { initializeTheme } from "./settings.js";
+import { initializeTheme, initializeSettings } from "./settings.js";
 import { initializeStorage } from "./storage.js";
 import { initializeMovements, renderMovements } from "./movements.js";
 import { initializeDashboard, updateDashboard } from "./dashboard.js";
@@ -12,6 +12,12 @@ const sidebar = document.querySelector(".sidebar");
 const navItems = document.querySelectorAll(".nav-item");
 
 initializeTheme(themeSelect);
+initializeSettings((data) => {
+  updateDashboard(data);
+  renderBudgets();
+  renderStatistics();
+  renderSavings();
+});
 initializeStorage().then(({ data, initialized, recovered, error }) => {
   if (error) {
     console.warn("La aplicacion inicio con almacenamiento seguro:", error);

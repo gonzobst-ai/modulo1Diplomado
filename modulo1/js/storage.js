@@ -40,6 +40,43 @@ export function validateData(data) {
     return { valid: false, error: "Falta una version de esquema valida." };
   }
 
+  for (const movement of data.movements) {
+    if (!isPlainObject(movement)
+      || typeof movement.id !== "string"
+      || !["income", "expense"].includes(movement.type)
+      || typeof movement.description !== "string"
+      || typeof movement.category !== "string"
+      || !/^\d{4}-\d{2}-\d{2}$/.test(movement.date)
+      || !Number.isFinite(Number(movement.amount))
+      || Number(movement.amount) <= 0) {
+      return { valid: false, error: "El respaldo contiene un movimiento invalido." };
+    }
+  }
+
+  for (const budget of data.budgets) {
+    if (!isPlainObject(budget)
+      || typeof budget.id !== "string"
+      || typeof budget.category !== "string"
+      || !/^\d{4}-\d{2}$/.test(budget.period)
+      || !Number.isFinite(Number(budget.limit))
+      || Number(budget.limit) <= 0) {
+      return { valid: false, error: "El respaldo contiene un presupuesto invalido." };
+    }
+  }
+
+  for (const goal of data.savingsGoals) {
+    if (!isPlainObject(goal)
+      || typeof goal.id !== "string"
+      || typeof goal.name !== "string"
+      || !Number.isFinite(Number(goal.target))
+      || Number(goal.target) <= 0
+      || !/^\d{4}-\d{2}-\d{2}$/.test(goal.deadline)
+      || !Number.isFinite(Number(goal.saved))
+      || Number(goal.saved) < 0) {
+      return { valid: false, error: "El respaldo contiene una meta de ahorro invalida." };
+    }
+  }
+
   return { valid: true, error: "" };
 }
 
@@ -137,10 +174,12 @@ export function exportAppData() {
   const blob = new Blob([payload], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
+  document.body.append(link);
   link.href = url;
   link.download = "gastoestudiantil-respaldo.json";
   link.click();
-  URL.revokeObjectURL(url);
+  link.remove();
+  globalThis.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
 export async function importAppData(file) {
