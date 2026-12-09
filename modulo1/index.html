@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GastoEstudiantil: control de gastos personales para estudiantes">
+  <title>GastoEstudiantil</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/themes.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navegacion principal">
+      <a class="brand" href="#dashboard" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">GE</span>
+        <span>GastoEstudiantil</span>
+      </a>
+
+      <nav class="nav-list">
+        <a class="nav-item active" href="#dashboard" data-view="dashboard">
+          <span aria-hidden="true">01</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="#movimientos" data-view="movimientos">
+          <span aria-hidden="true">02</span>
+          <span>Movimientos</span>
+        </a>
+        <a class="nav-item" href="#presupuestos" data-view="presupuestos">
+          <span aria-hidden="true">03</span>
+          <span>Presupuestos</span>
+        </a>
+        <a class="nav-item" href="#estadisticas" data-view="estadisticas">
+          <span aria-hidden="true">04</span>
+          <span>Estadisticas</span>
+        </a>
+        <a class="nav-item" href="#metas" data-view="metas">
+          <span aria-hidden="true">05</span>
+          <span>Metas</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">
+          Menu
+        </button>
+        <div>
+          <p class="eyebrow">Resumen personal</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <label class="theme-picker">
+          <span>Tema</span>
+          <select id="theme-select" aria-label="Seleccionar tema">
+            <option value="default">Jade</option>
+            <option value="sunset">Atardecer</option>
+            <option value="night">Noche</option>
+          </select>
+        </label>
+      </header>
+
+      <main id="dashboard" class="content">
+        <div class="demo-banner" role="status">
+          <strong>Datos de demostracion</strong>
+          <span>La informacion mostrada no corresponde a registros reales.</span>
+        </div>
+
+        <section class="summary-grid" aria-label="Resumen financiero">
+          <article class="summary-card">
+            <p>Ingresos</p>
+            <strong id="income-total">$ 1,850.00</strong>
+          </article>
+          <article class="summary-card">
+            <p>Gastos</p>
+            <strong id="expense-total">$ 1,125.00</strong>
+          </article>
+          <article class="summary-card accent-card">
+            <p>Saldo disponible</p>
+            <strong id="balance-total">$ 725.00</strong>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Actividad reciente</p>
+              <h2>Movimientos de demostracion</h2>
+            </div>
+            <button id="open-movement-form" class="primary-button" type="button">Nuevo movimiento</button>
+          </div>
+          <div class="dashboard-indicators" aria-label="Indicadores del periodo">
+            <div>
+              <span>Movimientos</span>
+              <strong id="movement-count">0</strong>
+            </div>
+            <div>
+              <span>Tasa de ahorro</span>
+              <strong id="savings-rate">0%</strong>
+            </div>
+            <div>
+              <span>Mayor gasto</span>
+              <strong id="largest-expense">$ 0.00</strong>
+            </div>
+          </div>
+          <div class="movement-toolbar" aria-label="Herramientas de movimientos">
+            <label>
+              <span>Buscar</span>
+              <input id="movement-search" type="search" placeholder="Descripcion o categoria">
+            </label>
+            <label>
+              <span>Tipo</span>
+              <select id="movement-type-filter">
+                <option value="all">Todos</option>
+                <option value="income">Ingresos</option>
+                <option value="expense">Gastos</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Descripcion</th>
+                  <th>Categoria</th>
+                  <th>Tipo</th>
+                  <th>Monto</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="movement-table-body">
+                <tr>
+                  <td>Beca estudiantil</td>
+                  <td>Educacion</td>
+                  <td><span class="badge income">Ingreso</span></td>
+                  <td>+$ 1,200.00</td>
+                </tr>
+                <tr>
+                  <td>Alimentos de la semana</td>
+                  <td>Alimentacion</td>
+                  <td><span class="badge expense">Gasto</span></td>
+                  <td>-$ 180.00</td>
+                </tr>
+                <tr>
+                  <td>Transporte mensual</td>
+                  <td>Transporte</td>
+                  <td><span class="badge expense">Gasto</span></td>
+                  <td>-$ 95.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dashboard-charts" aria-label="Graficos del Dashboard">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Distribucion</p>
+                <h2>Ingresos y gastos</h2>
+              </div>
+            </div>
+            <canvas id="balance-chart" aria-label="Grafico de ingresos y gastos"></canvas>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Resumen</p>
+                <h2>Gastos por categoria</h2>
+              </div>
+            </div>
+            <canvas id="category-chart" aria-label="Grafico de gastos por categoria"></canvas>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="movement-dialog" class="movement-dialog">
+    <form id="movement-form" novalidate>
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Registro financiero</p>
+          <h2 id="movement-form-title">Nuevo movimiento</h2>
+        </div>
+      </div>
+      <div class="form-grid">
+        <label>
+          <span>Tipo</span>
+          <select name="type" required>
+            <option value="">Seleccione</option>
+            <option value="income">Ingreso</option>
+            <option value="expense">Gasto</option>
+          </select>
+          <small class="field-error" data-error-for="type"></small>
+        </label>
+        <label>
+          <span>Descripcion</span>
+          <input name="description" type="text" maxlength="80" required>
+          <small class="field-error" data-error-for="description"></small>
+        </label>
+        <label>
+          <span>Categoria</span>
+          <input name="category" type="text" maxlength="40" required>
+          <small class="field-error" data-error-for="category"></small>
+        </label>
+        <label>
+          <span>Fecha</span>
+          <input name="date" type="date" required>
+          <small class="field-error" data-error-for="date"></small>
+        </label>
+        <label>
+          <span>Monto</span>
+          <input name="amount" type="number" min="0.01" step="0.01" required>
+          <small class="field-error" data-error-for="amount"></small>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button id="cancel-movement" class="secondary-button" type="button">Cancelar</button>
+        <button class="primary-button" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

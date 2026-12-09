@@ -1,0 +1,26 @@
+body[data-theme="sunset"] {
+  --bg: #f7f0e8;
+  --surface: #fffaf5;
+  --surface-muted: #f8eee3;
+  --text: #4a3024;
+  --text-muted: #80685a;
+  --primary: #c46a4a;
+  --primary-strong: #7d4131;
+  --border: #eddccb;
+  --success: #9a5a37;
+  --shadow: 0 18px 45px rgba(125, 65, 49, 0.10);
+}
+
+body[data-theme="night"] {
+  --bg: #101923;
+  --surface: #182532;
+  --surface-muted: #20303e;
+  --text: #edf5f7;
+  --text-muted: #aabac1;
+  --primary: #63c6b4;
+  --primary-strong: #142f3a;
+  --border: #2b3d4a;
+  --danger: #ef9185;
+  --success: #63c6b4;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+}

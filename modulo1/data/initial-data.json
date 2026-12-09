@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "demoData": true,
+  "movements": [
+    {
+      "id": "demo-movement-1",
+      "type": "income",
+      "description": "Beca estudiantil",
+      "category": "Educacion",
+      "date": "2026-12-01",
+      "amount": 1200
+    },
+    {
+      "id": "demo-movement-2",
+      "type": "expense",
+      "description": "Alimentos de la semana",
+      "category": "Alimentacion",
+      "date": "2026-12-03",
+      "amount": 180
+    },
+    {
+      "id": "demo-movement-3",
+      "type": "expense",
+      "description": "Transporte mensual",
+      "category": "Transporte",
+      "date": "2026-12-05",
+      "amount": 95
+    }
+  ],
+  "budgets": [],
+  "savingsGoals": [],
+  "preferences": {
+    "theme": "default"
+  }
+}

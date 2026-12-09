@@ -1,0 +1,83 @@
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 20;
+    inset: 0 auto 0 0;
+    width: 248px;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .topbar {
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    min-height: 96px;
+    padding: 20px 24px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .content {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .theme-picker {
+    grid-column: 1 / -1;
+  }
+
+  .theme-picker select {
+    width: 100%;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-indicators,
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-banner,
+  .panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .content {
+    padding: 24px 16px 40px;
+  }
+
+  th,
+  td {
+    padding-inline: 14px;
+  }
+
+  .movement-toolbar,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid label,
+  .form-grid label:first-child,
+  .form-grid label:nth-child(2),
+  .form-actions {
+    grid-column: 1;
+  }
+}
