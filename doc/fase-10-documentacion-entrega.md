@@ -2,7 +2,7 @@
 
 ## Estado
 
-- **Estado de la fase:** En desarrollo.
+- **Estado de la fase:** Aprobada por el equipo.
 - **Objetivo:** Completar el README, la documentacion tecnica y la entrega.
 
 ## Transcripcion de comandos
@@ -39,6 +39,6 @@ Invoke-WebRequest -Uri 'http://127.0.0.1:5500/index.html' -UseBasicParsing
 
 ## Estado final
 
-- **Estado de la fase:** Implementada y probada.
-- **Clasificacion:** Implementada y probada.
-- **Pendiente:** Aprobacion del equipo para cerrar la entrega.
+- **Estado de la fase:** Aprobada por el equipo.
+- **Clasificacion:** Aprobada por el equipo.
+- **Pendiente:** Ninguna. Proyecto completado.
