@@ -261,6 +261,85 @@
   background: rgba(183, 91, 80, 0.10);
 }
 
+.statistics-panel {
+  margin-top: 24px;
+}
+
+.statistics-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  padding: 20px 22px 0;
+}
+
+.statistics-toolbar label {
+  display: grid;
+  gap: 7px;
+  min-width: 180px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.statistics-toolbar input {
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.statistics-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 22px;
+}
+
+.statistics-summary div {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.statistics-summary span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.statistics-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 0 22px 22px;
+}
+
+.statistics-charts .chart-panel {
+  min-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.statistics-charts h3 {
+  margin: 18px 18px 0;
+  font-size: 1rem;
+}
+
+.statistics-charts canvas {
+  max-height: 260px;
+  margin: 18px;
+}
+
+.statistics-wide {
+  grid-column: 1 / -1;
+}
+
 .menu-button {
   display: none;
   padding: 10px 12px;

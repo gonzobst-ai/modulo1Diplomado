@@ -185,6 +185,54 @@
           </div>
           <div id="budget-list" class="budget-list" aria-live="polite"></div>
         </section>
+
+        <section id="estadisticas" class="panel statistics-panel" aria-labelledby="statistics-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Reportes temporales</p>
+              <h2 id="statistics-title">Estadisticas</h2>
+            </div>
+          </div>
+          <div class="statistics-toolbar" aria-label="Filtros estadisticos">
+            <label>
+              <span>Desde</span>
+              <input id="statistics-from" type="date">
+            </label>
+            <label>
+              <span>Hasta</span>
+              <input id="statistics-to" type="date">
+            </label>
+            <button id="statistics-reset" class="secondary-button" type="button">Mostrar todo</button>
+          </div>
+          <div class="statistics-summary" aria-label="Resumen del periodo">
+            <div>
+              <span>Ingresos</span>
+              <strong id="statistics-income">$ 0.00</strong>
+            </div>
+            <div>
+              <span>Gastos</span>
+              <strong id="statistics-expense">$ 0.00</strong>
+            </div>
+            <div>
+              <span>Saldo</span>
+              <strong id="statistics-balance">$ 0.00</strong>
+            </div>
+          </div>
+          <div class="statistics-charts">
+            <article class="chart-panel">
+              <h3>Gastos por categoria</h3>
+              <canvas id="statistics-category-chart" aria-label="Grafico de gastos por categoria"></canvas>
+            </article>
+            <article class="chart-panel">
+              <h3>Ingresos y gastos</h3>
+              <canvas id="statistics-comparison-chart" aria-label="Grafico comparativo de ingresos y gastos"></canvas>
+            </article>
+            <article class="chart-panel statistics-wide">
+              <h3>Evolucion mensual</h3>
+              <canvas id="statistics-monthly-chart" aria-label="Grafico mensual de ingresos y gastos"></canvas>
+            </article>
+          </div>
+        </section>
       </main>
     </div>
   </div>

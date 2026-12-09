@@ -78,6 +78,23 @@
     grid-template-columns: 1fr;
   }
 
+  .statistics-toolbar,
+  .statistics-summary,
+  .statistics-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .statistics-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .statistics-toolbar label,
+  .statistics-wide {
+    min-width: 0;
+    grid-column: 1;
+  }
+
   .form-grid label,
   .form-grid label:first-child,
   .form-grid label:nth-child(2),

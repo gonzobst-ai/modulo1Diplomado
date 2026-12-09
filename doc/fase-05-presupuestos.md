@@ -2,7 +2,7 @@
 
 ## Estado
 
-- **Estado de la fase:** Implementada y probada.
+- **Estado de la fase:** Aprobada por el equipo.
 - **Objetivo:** Registrar, editar y eliminar presupuestos por categoria.
 
 ## Transcripcion de comandos
@@ -45,5 +45,5 @@ node --check js/app.js
 
 ## Estado final
 
-- **Clasificacion:** Implementada y probada.
-- **Pendiente:** Aprobacion del equipo para continuar con la fase 6.
+- **Clasificacion:** Aprobada por el equipo.
+- **Siguiente fase:** Fase 6.
