@@ -2,7 +2,7 @@
 
 ## Estado
 
-- **Estado de la fase:** Implementada y probada.
+- **Estado de la fase:** Aprobada por el equipo.
 - **Objetivo:** Integrar los modulos y ejecutar pruebas funcionales.
 
 ## Transcripcion de comandos
@@ -55,5 +55,5 @@ Get-ChildItem -Path js -Filter *.js | ForEach-Object {
 
 ## Estado final
 
-- **Clasificacion:** Implementada y probada.
-- **Pendiente:** Aprobacion del equipo para continuar con la fase 10.
+- **Clasificacion:** Aprobada por el equipo.
+- **Pendiente:** Fase 10 iniciada por aprobacion del equipo.
