@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "initialState": true,
+  "settings": {
+    "currency": "USD",
+    "locale": "es",
+    "theme": "light"
+  },
+  "categories": [
+    { "id": "cat-alquiler", "name": "Alquiler", "group": "FIJOS / ESENCIALES" },
+    { "id": "cat-servicios", "name": "Servicios", "group": "FIJOS / ESENCIALES" },
+    { "id": "cat-internet", "name": "Internet", "group": "FIJOS / ESENCIALES" },
+    { "id": "cat-mensualidades", "name": "Mensualidades", "group": "FIJOS / ESENCIALES" },
+    { "id": "cat-libros", "name": "Libros", "group": "ACADEMICOS" },
+    { "id": "cat-fotocopias", "name": "Fotocopias", "group": "ACADEMICOS" },
+    { "id": "cat-impresiones", "name": "Impresiones", "group": "ACADEMICOS" },
+    { "id": "cat-materiales", "name": "Materiales educativos", "group": "ACADEMICOS" },
+    { "id": "cat-software", "name": "Software", "group": "ACADEMICOS" },
+    { "id": "cat-transporte", "name": "Transporte", "group": "MOVILIDAD Y COMIDA" },
+    { "id": "cat-almuerzo", "name": "Almuerzo", "group": "MOVILIDAD Y COMIDA" },
+    { "id": "cat-refrigerios", "name": "Refrigerios", "group": "MOVILIDAD Y COMIDA" },
+    { "id": "cat-alimentacion", "name": "Alimentacion", "group": "MOVILIDAD Y COMIDA" },
+    { "id": "cat-recreacion", "name": "Recreacion", "group": "OCIO Y AHORRO" },
+    { "id": "cat-suscripciones", "name": "Suscripciones", "group": "OCIO Y AHORRO" },
+    { "id": "cat-ahorro", "name": "Ahorro", "group": "OCIO Y AHORRO" },
+    { "id": "cat-imprevistos", "name": "Imprevistos", "group": "OCIO Y AHORRO" }
+  ],
+  "movements": [],
+  "budgets": [],
+  "goals": [],
+  "goalContributions": []
+}

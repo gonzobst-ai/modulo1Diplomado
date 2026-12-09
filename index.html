@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GastoEstudiantil - control de gastos personales para estudiantes">
+    <title>GastoEstudiantil</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegacion principal">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">GE</span>
+          <span class="brand-name">GastoEstudiantil</span>
+        </div>
+
+        <nav class="navigation">
+          <button class="nav-item active" type="button" data-view="dashboard" aria-current="page">
+            <span aria-hidden="true">01</span> Dashboard
+          </button>
+          <button class="nav-item" type="button" data-view="movimientos">
+            <span aria-hidden="true">02</span> Movimientos
+          </button>
+          <button class="nav-item" type="button" data-view="presupuestos">
+            <span aria-hidden="true">03</span> Presupuestos
+          </button>
+          <button class="nav-item" type="button" data-view="estadisticas">
+            <span aria-hidden="true">04</span> Estadisticas
+          </button>
+          <button class="nav-item" type="button" data-view="metas">
+            <span aria-hidden="true">05</span> Metas de ahorro
+          </button>
+          <button class="nav-item" type="button" data-view="configuracion">
+            <span aria-hidden="true">06</span> Configuracion
+          </button>
+        </nav>
+      </aside>
+      <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Cerrar menu"></button>
+
+      <div class="main-column">
+        <header class="topbar">
+          <button class="menu-button" id="menu-button" type="button" aria-controls="sidebar" aria-expanded="false">
+            <span aria-hidden="true">&#9776;</span>
+            <span class="sr-only">Abrir menu</span>
+          </button>
+          <div>
+            <p class="eyebrow">Resumen financiero</p>
+            <h1 id="view-title">Dashboard</h1>
+          </div>
+          <div class="profile" aria-label="Perfil local">
+            <span class="profile-avatar" aria-hidden="true">U</span>
+            <span>Estudiante</span>
+          </div>
+        </header>
+
+        <main id="main-content" class="content" tabindex="-1">
+          <section id="dashboard-view" class="view active" aria-labelledby="dashboard-heading">
+            <h2 id="dashboard-heading" class="sr-only">Resumen general</h2>
+
+            <div class="dashboard-toolbar">
+              <div>
+                <p class="eyebrow">Periodo</p>
+                <h2>Resumen financiero</h2>
+              </div>
+              <label class="filter-control" for="dashboard-period">
+                <span>Mostrar</span>
+                <select id="dashboard-period">
+                  <option value="all">Todos los movimientos</option>
+                  <option value="month">Mes actual</option>
+                  <option value="year">Ano actual</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="summary-grid">
+              <article class="summary-card balance-card">
+                <p>Saldo disponible</p>
+                <strong id="balance-total">$0.00</strong>
+                <span>Actualizado automaticamente</span>
+              </article>
+              <article class="summary-card income-card">
+                <p>Ingresos</p>
+                <strong id="income-total">$0.00</strong>
+                <span>Periodo seleccionado</span>
+              </article>
+              <article class="summary-card expense-card">
+                <p>Gastos</p>
+                <strong id="expense-total">$0.00</strong>
+                <span>Periodo seleccionado</span>
+              </article>
+            </div>
+
+            <div class="indicator-grid">
+              <article class="indicator-card">
+                <p>Presupuestos activos</p>
+                <strong id="active-budgets">0</strong>
+                <span id="budget-status">Sin presupuestos registrados</span>
+              </article>
+              <article class="indicator-card">
+                <p>Metas de ahorro</p>
+                <strong id="active-goals">0</strong>
+                <span id="goal-status">Sin metas registradas</span>
+              </article>
+            </div>
+
+            <section class="panel" aria-labelledby="recent-heading">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Actividad</p>
+                  <h2 id="recent-heading">Movimientos recientes</h2>
+                </div>
+                <button class="secondary-button" type="button" data-go-to="movimientos">Ver movimientos</button>
+              </div>
+              <div id="recent-movements" class="empty-state">
+                <p>No hay movimientos registrados.</p>
+              </div>
+            </section>
+
+            <div class="dashboard-grid">
+              <section class="panel" aria-labelledby="income-expense-heading">
+                <div class="panel-header">
+                  <div>
+                    <p class="eyebrow">Comparacion</p>
+                    <h2 id="income-expense-heading">Ingresos vs gastos</h2>
+                  </div>
+                </div>
+                <canvas id="income-expense-chart" role="img" aria-label="Grafico de ingresos frente a gastos"></canvas>
+              </section>
+
+              <section class="panel" aria-labelledby="category-heading">
+                <div class="panel-header">
+                  <div>
+                    <p class="eyebrow">Distribucion</p>
+                    <h2 id="category-heading">Gastos por categoria</h2>
+                  </div>
+                </div>
+                <canvas id="category-chart" role="img" aria-label="Grafico de gastos por categoria"></canvas>
+              </section>
+            </div>
+          </section>
+
+          <section id="movimientos-view" class="view" aria-labelledby="movimientos-heading">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Gestion financiera</p>
+                  <h2 id="movimientos-heading">Movimientos e historial</h2>
+                </div>
+                <button class="primary-button" id="new-movement-button" type="button">Nuevo movimiento</button>
+              </div>
+
+              <div class="movement-filters" aria-label="Filtros de movimientos">
+                <label>
+                  <span>Buscar</span>
+                  <input id="movement-search" type="search" placeholder="Descripcion">
+                </label>
+                <label>
+                  <span>Tipo</span>
+                  <select id="movement-type-filter">
+                    <option value="all">Todos</option>
+                    <option value="ingreso">Ingresos</option>
+                    <option value="gasto">Gastos</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Categoria</span>
+                  <select id="movement-category-filter">
+                    <option value="all">Todas</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Ordenar</span>
+                  <select id="movement-sort">
+                    <option value="date-desc">Fecha descendente</option>
+                    <option value="date-asc">Fecha ascendente</option>
+                    <option value="amount-desc">Monto descendente</option>
+                    <option value="amount-asc">Monto ascendente</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Desde</span>
+                  <input id="movement-date-from" type="date">
+                </label>
+                <label>
+                  <span>Hasta</span>
+                  <input id="movement-date-to" type="date">
+                </label>
+              </div>
+
+              <div class="movement-list-wrapper">
+                <table class="movement-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Fecha</th>
+                      <th scope="col">Descripcion</th>
+                      <th scope="col">Categoria</th>
+                      <th scope="col">Tipo</th>
+                      <th scope="col">Monto</th>
+                      <th scope="col"><span class="sr-only">Acciones</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="movement-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="presupuestos-view" class="view" aria-labelledby="presupuestos-heading">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Control por categoria</p>
+                  <h2 id="presupuestos-heading">Presupuestos</h2>
+                </div>
+                <button class="primary-button" id="new-budget-button" type="button">Nuevo presupuesto</button>
+              </div>
+              <div id="budget-list" class="budget-grid">
+                <div class="empty-state"><p>No hay presupuestos registrados.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="estadisticas-view" class="view" aria-labelledby="estadisticas-heading">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Analisis financiero</p>
+                  <h2 id="estadisticas-heading">Estadisticas y reportes</h2>
+                </div>
+              </div>
+
+              <div class="report-filters" aria-label="Filtros de reportes">
+                <label>
+                  <span>Tipo de periodo</span>
+                  <select id="report-period-type">
+                    <option value="month">Mes</option>
+                    <option value="year">Ano</option>
+                    <option value="custom">Personalizado</option>
+                  </select>
+                </label>
+                <label>
+                  <span id="report-period-label">Mes</span>
+                  <input id="report-period-value" type="month">
+                </label>
+                <label>
+                  <span>Desde</span>
+                  <input id="report-date-from" type="date" disabled>
+                </label>
+                <label>
+                  <span>Hasta</span>
+                  <input id="report-date-to" type="date" disabled>
+                </label>
+                <label>
+                  <span>Categoria</span>
+                  <select id="report-category">
+                    <option value="all">Todas</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="report-grid">
+                <section class="panel report-chart-panel" aria-labelledby="report-income-heading">
+                  <h3 id="report-income-heading">Ingresos frente a gastos</h3>
+                  <canvas id="report-income-expense-chart" role="img" aria-label="Comparacion de ingresos y gastos"></canvas>
+                </section>
+                <section class="panel report-chart-panel" aria-labelledby="report-category-heading">
+                  <h3 id="report-category-heading">Gastos por categoria</h3>
+                  <canvas id="report-category-chart" role="img" aria-label="Distribucion de gastos por categoria"></canvas>
+                </section>
+                <section class="panel report-chart-panel" aria-labelledby="report-monthly-heading">
+                  <h3 id="report-monthly-heading">Evolucion mensual de gastos</h3>
+                  <canvas id="report-monthly-chart" role="img" aria-label="Evolucion mensual de gastos"></canvas>
+                </section>
+                <section class="panel report-chart-panel" aria-labelledby="report-budget-heading">
+                  <h3 id="report-budget-heading">Presupuestos y consumo</h3>
+                  <canvas id="report-budget-chart" role="img" aria-label="Comparacion de presupuestos y consumo"></canvas>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section id="metas-view" class="view" aria-labelledby="metas-heading">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Objetivos economicos</p>
+                  <h2 id="metas-heading">Metas de ahorro</h2>
+                </div>
+                <button class="primary-button" id="new-goal-button" type="button">Nueva meta</button>
+              </div>
+              <div id="goal-list" class="goal-grid">
+                <div class="empty-state"><p>No hay metas de ahorro registradas.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="configuracion-view" class="view" aria-labelledby="configuracion-heading">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Preferencias locales</p>
+                  <h2 id="configuracion-heading">Configuracion</h2>
+                </div>
+              </div>
+
+              <div class="settings-grid">
+                <section class="settings-card" aria-labelledby="preferences-heading">
+                  <h3 id="preferences-heading">Preferencias</h3>
+                  <div class="settings-form">
+                    <label>
+                      <span>Moneda</span>
+                      <select id="settings-currency">
+                        <option value="USD">USD - Dolar estadounidense</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="PEN">PEN - Sol peruano</option>
+                        <option value="MXN">MXN - Peso mexicano</option>
+                        <option value="COP">COP - Peso colombiano</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>Presentacion</span>
+                      <select id="settings-theme">
+                        <option value="light">Claro</option>
+                        <option value="contrast">Alto contraste</option>
+                      </select>
+                    </label>
+                  </div>
+                </section>
+
+                <section class="settings-card" aria-labelledby="categories-heading">
+                  <h3 id="categories-heading">Categorias</h3>
+                  <form id="category-form" class="category-form">
+                    <label>
+                      <span>Nombre</span>
+                      <input id="category-name" type="text" maxlength="60">
+                    </label>
+                    <label>
+                      <span>Grupo</span>
+                      <input id="category-group" type="text" maxlength="60" value="PERSONALIZADAS">
+                    </label>
+                    <button class="primary-button" type="submit">Agregar categoria</button>
+                  </form>
+                  <div id="category-list" class="category-list"></div>
+                  <small class="field-error" id="category-error" aria-live="polite"></small>
+                </section>
+
+                <section class="settings-card" aria-labelledby="backup-heading">
+                  <h3 id="backup-heading">Respaldo de informacion</h3>
+                  <p>Exporta una copia JSON o restaura un respaldo previamente generado.</p>
+                  <div class="settings-actions">
+                    <button class="primary-button" id="export-data-button" type="button">Exportar JSON</button>
+                    <label class="secondary-button file-button" for="import-data-input">Restaurar JSON</label>
+                    <input id="import-data-input" type="file" accept=".json,application/json" hidden>
+                  </div>
+                  <small class="field-error" id="backup-error" aria-live="polite"></small>
+                </section>
+
+                <section class="settings-card danger-card" aria-labelledby="reset-heading">
+                  <h3 id="reset-heading">Restablecer informacion</h3>
+                  <p>Elimina los movimientos, presupuestos y metas locales y vuelve a cargar las categorias iniciales.</p>
+                  <button class="danger-button" id="reset-data-button" type="button">Restablecer datos</button>
+                </section>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="app-status" class="app-status" role="status" aria-live="polite"></div>
+
+    <dialog id="movement-dialog" class="movement-dialog">
+      <form id="movement-form" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Registro financiero</p>
+            <h2 id="movement-dialog-title">Nuevo movimiento</h2>
+          </div>
+          <button class="icon-button" id="close-movement-dialog" type="button" aria-label="Cerrar formulario">&times;</button>
+        </div>
+
+        <input id="movement-id" type="hidden">
+        <div class="form-grid">
+          <label for="movement-description">
+            <span>Descripcion</span>
+            <input id="movement-description" name="description" type="text" maxlength="100" required>
+            <small class="field-error" id="description-error"></small>
+          </label>
+          <fieldset class="movement-type-field">
+            <legend>Tipo</legend>
+            <label><input type="radio" name="type" value="ingreso"> Ingreso</label>
+            <label><input type="radio" name="type" value="gasto" checked> Gasto</label>
+            <small class="field-error" id="type-error"></small>
+          </fieldset>
+          <label for="movement-category">
+            <span>Categoria</span>
+            <select id="movement-category" name="categoryId" required></select>
+            <small class="field-error" id="categoryId-error"></small>
+          </label>
+          <label for="movement-date">
+            <span>Fecha</span>
+            <input id="movement-date" name="date" type="date" required>
+            <small class="field-error" id="date-error"></small>
+          </label>
+          <label for="movement-amount">
+            <span>Monto</span>
+            <input id="movement-amount" name="amount" type="number" min="0.01" step="0.01" required>
+            <small class="field-error" id="amount-error"></small>
+          </label>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-movement" type="button">Cancelar</button>
+          <button class="primary-button" type="submit">Guardar movimiento</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="goal-dialog" class="movement-dialog">
+      <form id="goal-form" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Objetivo de ahorro</p>
+            <h2 id="goal-dialog-title">Nueva meta</h2>
+          </div>
+          <button class="icon-button" id="close-goal-dialog" type="button" aria-label="Cerrar formulario">&times;</button>
+        </div>
+
+        <input id="goal-id" type="hidden">
+        <div class="form-grid">
+          <label for="goal-name">
+            <span>Nombre</span>
+            <input id="goal-name" type="text" maxlength="100" required>
+          </label>
+          <label for="goal-target">
+            <span>Monto objetivo</span>
+            <input id="goal-target" type="number" min="0.01" step="0.01" required>
+          </label>
+          <label for="goal-start">
+            <span>Fecha de inicio</span>
+            <input id="goal-start" type="date" required>
+          </label>
+          <label for="goal-end">
+            <span>Fecha objetivo</span>
+            <input id="goal-end" type="date" required>
+          </label>
+          <label for="goal-description">
+            <span>Descripcion</span>
+            <input id="goal-description" type="text" maxlength="180">
+          </label>
+        </div>
+        <small class="field-error" id="goal-error" aria-live="polite"></small>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-goal" type="button">Cancelar</button>
+          <button class="primary-button" type="submit">Guardar meta</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="contribution-dialog" class="movement-dialog">
+      <form id="contribution-form" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Aporte a la meta</p>
+            <h2 id="contribution-title">Registrar aporte</h2>
+          </div>
+          <button class="icon-button" id="close-contribution-dialog" type="button" aria-label="Cerrar formulario">&times;</button>
+        </div>
+        <input id="contribution-goal-id" type="hidden">
+        <div class="form-grid">
+          <label for="contribution-date">
+            <span>Fecha</span>
+            <input id="contribution-date" type="date" required>
+          </label>
+          <label for="contribution-amount">
+            <span>Monto del aporte</span>
+            <input id="contribution-amount" type="number" min="0.01" step="0.01" required>
+          </label>
+        </div>
+        <small class="field-error" id="contribution-error" aria-live="polite"></small>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-contribution" type="button">Cancelar</button>
+          <button class="primary-button" type="submit">Registrar aporte</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="budget-dialog" class="movement-dialog">
+      <form id="budget-form" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Limite de consumo</p>
+            <h2 id="budget-dialog-title">Nuevo presupuesto</h2>
+          </div>
+          <button class="icon-button" id="close-budget-dialog" type="button" aria-label="Cerrar formulario">&times;</button>
+        </div>
+
+        <input id="budget-id" type="hidden">
+        <div class="form-grid">
+          <label for="budget-category">
+            <span>Categoria</span>
+            <select id="budget-category" required></select>
+          </label>
+          <label for="budget-period">
+            <span>Periodo</span>
+            <select id="budget-period" required>
+              <option value="mensual">Mensual</option>
+              <option value="anual">Anual</option>
+              <option value="personalizado">Personalizado</option>
+            </select>
+          </label>
+          <label for="budget-start">
+            <span>Fecha de inicio</span>
+            <input id="budget-start" type="date" required>
+          </label>
+          <label for="budget-end">
+            <span>Fecha final</span>
+            <input id="budget-end" type="date" required>
+          </label>
+          <label for="budget-limit">
+            <span>Monto maximo</span>
+            <input id="budget-limit" type="number" min="0.01" step="0.01" required>
+          </label>
+        </div>
+
+        <small class="field-error" id="budget-error" aria-live="polite"></small>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-budget" type="button">Cancelar</button>
+          <button class="primary-button" type="submit">Guardar presupuesto</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
