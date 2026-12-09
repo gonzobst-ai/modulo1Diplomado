@@ -31,6 +31,9 @@ export function initializeSettings(onImported) {
 
   if (settingsSelect) {
     settingsSelect.value = topSelect.value;
+    topSelect.addEventListener("change", () => {
+      settingsSelect.value = topSelect.value;
+    });
     settingsSelect.addEventListener("change", () => {
       topSelect.value = settingsSelect.value;
       topSelect.dispatchEvent(new Event("change"));

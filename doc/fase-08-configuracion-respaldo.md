@@ -2,7 +2,7 @@
 
 ## Estado
 
-- **Estado de la fase:** Implementada y probada.
+- **Estado de la fase:** Aprobada por el equipo.
 - **Objetivo:** Implementar temas, preferencias y exportacion/importacion.
 
 ## Transcripcion de comandos
@@ -47,5 +47,5 @@ node --check js/app.js
 
 ## Estado final
 
-- **Clasificacion:** Implementada y probada.
-- **Pendiente:** Aprobacion del equipo para continuar con la fase 9.
+- **Clasificacion:** Aprobada por el equipo.
+- **Pendiente:** Fase 9 iniciada por aprobacion del equipo.
