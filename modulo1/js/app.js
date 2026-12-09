@@ -2,6 +2,7 @@ import { initializeTheme } from "./settings.js";
 import { initializeStorage } from "./storage.js";
 import { initializeMovements, renderMovements } from "./movements.js";
 import { initializeDashboard, updateDashboard } from "./dashboard.js";
+import { initializeBudgets, renderBudgets } from "./budgets.js";
 
 const themeSelect = document.querySelector("#theme-select");
 const menuButton = document.querySelector(".menu-button");
@@ -24,10 +25,15 @@ initializeStorage().then(({ data, initialized, recovered, error }) => {
 
   if (data) {
     updateDashboard(data);
+    renderBudgets();
   }
 });
 
-initializeMovements(updateDashboard);
+initializeMovements((data) => {
+  updateDashboard(data);
+  renderBudgets();
+});
+initializeBudgets(updateDashboard);
 initializeDashboard();
 
 menuButton.addEventListener("click", () => {
